@@ -179,7 +179,7 @@ function App() {
           </section>
 
           {/* Certificates */}
-          <section id="certificates" className="certifica</a>tes fade-in">
+          <section id="certificates" className="certificates fade-in">
             <h2>Certificates</h2>
             <div className="gallery">
               <a href="certificate.pdf" download="certificate.pdf" target="_blank" rel="noopener noreferrer">
