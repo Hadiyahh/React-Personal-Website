@@ -33,11 +33,12 @@ import exoplanets from './images/exoplanets.png';
 import nasahacks from './images/nasahacks.png'
 import stocrates from './images/stocrates.png'
 import bb84 from './images/bb84.png';
-import jlr from './images/jlr.png';
-import qiskit from './images/qiskit-win.png';
-import clubsday from './images/clubsday.png';
-import jarvis from './images/aiclub-minijarvis.jpg';
+import jlr from './images/jlrr.jpg';
+import qiskit from './images/qiskit-win.jpg';
+// import clubsday from './images/clubsday.png';
+// import jarvis from './images/aiclub-minijarvis.jpg';
 import sterling from './images/sterling.png';
+import winhacks from './images/winhacks.png';
 
 function App() {
   // Dark Mode Toggle
@@ -134,11 +135,8 @@ function App() {
         <section id="about" className="about-me fade-in">
           <h2>About Me</h2>
           <p>
-            I'm a Computer Science (Honours) student at the University of Windsor (GPA: 3.7) focused on full-stack engineering, cybersecurity, and AI/ML.
-            I've shipped production apps with Next.js/React + FastAPI/Django, taught security labs covering Wireshark/Kali Linux,
-            and benchmarked LLMs for privacy-focused healthcare deployment. I like building real systems with real constraints.
+            I'm a Computer Science (Honours) student at the University of Windsor focused on full-stack engineering, cybersecurity, and AI/ML.
           </p>
-          <p><strong>Location:</strong> Windsor, ON | <strong>Phone:</strong> 226-506-4422 | <strong>Email:</strong> arifh@uwindsor.ca</p>
         </section>
 
 
@@ -289,7 +287,7 @@ function App() {
             </a>
             <a href="https://www.linkedin.com/posts/hadiyaharif10_machinelearning-astronomy-kepler-activity-7380756351292989440-lq85?utm_source=share&utm_medium=member_desktop&rcm=ACoAAB_ewVgB2Zmq3iPSuoKBN5HTuj5_iiJRXvU" target="_blank" rel="noopener noreferrer">
               <img src={nasahacks} alt="NasaHacks Third Place" className="gallery-image" />
-              <p className="image-caption">Third Place NasaHacks Winner</p>
+              <p className="image-caption">NasaHacks - 3rd Place + Global Nominee</p>
             </a>
             <a href="https://www.linkedin.com/feed/update/urn:li:activity:7403530778133061632/?originTrackingId=TEDSYwUO4gSMTcx4g%2FH5KQ%3D%3D" target="_blank" rel="noopener noreferrer">
               <img src={jlr} alt="JLR" className="gallery-image" />
@@ -299,10 +297,14 @@ function App() {
               <img src={qiskit} alt="qiskit" className="gallery-image" />
               <p className="image-caption">IBM Qiskit Fallfest - 1st Place</p>
             </a>
+          <a href="https://devpost.com/software/stocrates" target="_blank" rel="noopener noreferrer">
+              <img src={winhacks} alt="Winhacks" className="gallery-image" />
+              <p className="image-caption">Winhacks 2026 - Financial Literacy Winner</p>
+            </a>
           </div>
         </section>
           
-          {/* Volunteer */}
+        {/* Volunteer */}
         {/* <section id="volunteer" className="volunteer fade-in">
           <h2>Volunteer & Speaking</h2>
           <div className="gallery">
