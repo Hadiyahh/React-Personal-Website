@@ -34,21 +34,21 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f0e5d8;
+  background: #e8f0f8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 165, 116, 0.6);
+  background: rgba(66, 133, 244, 0.5);
   border-radius: 12px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 165, 116, 0.8);
+  background: rgba(66, 133, 244, 0.8);
 }
 
 .App-header {
-  background-image: linear-gradient(135deg, rgba(240, 228, 195, 0.95), rgba(230, 210, 170, 0.9)), 
-                    linear-gradient(to bottom, #f0e4c3, #e8d5c4);
+  background-image: linear-gradient(135deg, rgba(225, 239, 252, 0.95), rgba(200, 223, 245, 0.9)), 
+                    linear-gradient(to bottom, #e3f2fd, #bbdefb);
   background-size: cover;
   background-position: top center;
   min-height: 100vh;
@@ -76,7 +76,7 @@ html {
   padding: 80px 20px;
   text-align: center;
   box-sizing: border-box;
-  background-image: linear-gradient(135deg, #fffbf7 0%, #f5ede5 100%);
+  background-image: linear-gradient(135deg, #f8fbff 0%, #e8f4fd 100%);
   position: relative;
   animation: fadeInSection 0.8s ease-in-out;
 }
@@ -100,7 +100,7 @@ html {
   transform: translateX(-50%);
   width: 60px;
   height: 4px;
-  background: linear-gradient(to right, #d4a574, #c4956a);
+  background: linear-gradient(to right, #4285f4, #2196f3);
   border-radius: 2px;
 }
 
@@ -115,33 +115,33 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fffbf7;
+  background: #f8fbff;
   color: #333;
   margin: 12px auto;
   padding: 12px 16px;
   border-radius: 8px;
   width: 240px;
-  box-shadow: 0 4px 10px rgba(212, 165, 116, 0.15);
+  box-shadow: 0 4px 10px rgba(66, 133, 244, 0.15);
   font-weight: 500;
   transition: all 0.3s ease;
-  border: 1px solid rgba(212, 165, 116, 0.3);
+  border: 1px solid rgba(66, 133, 244, 0.3);
 }
 
 .App-main li:hover {
   transform: translateY(-3px);
-  background: #f8f1e8;
-  box-shadow: 0 6px 16px rgba(212, 165, 116, 0.25);
+  background: #e8f4fd;
+  box-shadow: 0 6px 16px rgba(66, 133, 244, 0.25);
   border-color: rgba(212, 165, 116, 0.5);
 }
 
 .skill-tag {
-  background: #fffbf7;
+  background: #f8fbff;
   color: #333;
   padding: 10px 16px;
   border-radius: 25px;
   font-size: 0.9rem;
   font-weight: 500;
-  border: 1px solid rgba(212, 165, 116, 0.4);
+  border: 1px solid rgba(66, 133, 244, 0.4);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -151,10 +151,10 @@ html {
 }
 
 .skill-tag:hover {
-  background: #f1e8dd;
+  background: #e3f2fd;
   transform: scale(1.05);
-  border-color: #d4a574;
-  box-shadow: 0 0 8px rgba(212, 165, 116, 0.25);
+  border-color: #4285f4;
+  box-shadow: 0 0 8px rgba(66, 133, 244, 0.3);
 }
 
 /* ===== DARK MODE ===== */
@@ -181,7 +181,7 @@ html {
   height: 35vmin;
   pointer-events: none;
   border-radius: 15px;
-  box-shadow: 0 8px 20px rgba(212, 165, 116, 0.2);
+  box-shadow: 0 8px 20px rgba(66, 133, 244, 0.25);
   transition: transform 0.3s ease;
 }
 
@@ -194,20 +194,20 @@ html {
   position: absolute;
   top: 20px;
   right: 20px;
-  background: rgba(212, 165, 116, 0.15);
-  border: 2px solid #d4a574;
+  background: rgba(66, 133, 244, 0.12);
+  border: 2px solid #4285f4;
   padding: 0.6rem 1.2rem;
   font-size: 1rem;
   border-radius: 8px;
   cursor: pointer;
-  color: #333;
+  color: #1565c0;
   transition: all 0.3s ease-out;
   font-weight: 500;
 }
 
 .mode-toggle:hover {
-  background: rgba(212, 165, 116, 0.3);
-  box-shadow: 0 0 15px rgba(212, 165, 116, 0.3);
+  background: rgba(66, 133, 244, 0.25);
+  box-shadow: 0 0 15px rgba(66, 133, 244, 0.3);
 }
 
 /* Links */
@@ -221,7 +221,7 @@ html {
 }
 
 .App-link {
-  color: #8b6f47;
+  color: #1565c0;
   text-decoration: none;
   font-weight: 600;
   transition: all 0.3s ease;
@@ -235,7 +235,7 @@ html {
   left: 0;
   width: 0;
   height: 2px;
-  background: #d4a574;
+  background: #4285f4;
   transition: width 0.3s ease;
 }
 
@@ -244,7 +244,7 @@ html {
 }
 
 .App-link:hover {
-  color: #d4a574;
+  color: #4285f4;
 }
 
 /* DARK MODE - Header & Links */
@@ -293,7 +293,7 @@ html {
   padding: 80px 20px;
   text-align: center;
   box-sizing: border-box;
-  background-image: linear-gradient(135deg, #fffbf7 0%, #f5ede5 100%);
+  background-image: linear-gradient(135deg, #f8fbff 0%, #e8f4fd 100%);
   position: relative;
   animation: fadeInSection 0.8s ease-in-out;
 }
@@ -328,7 +328,7 @@ html {
   transform: translateX(-50%);
   width: 60px;
   height: 4px;
-  background: linear-gradient(to right, #d4a574, #c4956a);
+  background: linear-gradient(to right, #4285f4, #2196f3);
   border-radius: 2px;
 }
 
@@ -349,22 +349,22 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fffbf7;
+  background: #f8fbff;
   color: #333;
   margin: 12px auto;
   padding: 12px 16px;
   border-radius: 8px;
   width: 240px;
-  box-shadow: 0 4px 10px rgba(212, 165, 116, 0.15);
+  box-shadow: 0 4px 10px rgba(66, 133, 244, 0.15);
   font-weight: 500;
   transition: all 0.3s ease;
-  border: 1px solid rgba(212, 165, 116, 0.3);
+  border: 1px solid rgba(66, 133, 244, 0.3);
 }
 
 .App-main li:hover {
   transform: translateY(-3px);
-  background: #f8f1e8;
-  box-shadow: 0 6px 16px rgba(212, 165, 116, 0.25);
+  background: #e8f4fd;
+  box-shadow: 0 6px 16px rgba(66, 133, 244, 0.25);
   border-color: rgba(212, 165, 116, 0.5);
 }
 
@@ -375,13 +375,13 @@ html {
 }
 
 .skill-tag {
-  background: #fffbf7;
+  background: #f8fbff;
   color: #333;
   padding: 10px 16px;
   border-radius: 25px;
   font-size: 0.9rem;
   font-weight: 500;
-  border: 1px solid rgba(212, 165, 116, 0.4);
+  border: 1px solid rgba(66, 133, 244, 0.4);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -391,10 +391,10 @@ html {
 }
 
 .skill-tag:hover {
-  background: #f1e8dd;
+  background: #e3f2fd;
   transform: scale(1.05);
-  border-color: #d4a574;
-  box-shadow: 0 0 8px rgba(212, 165, 116, 0.25);
+  border-color: #4285f4;
+  box-shadow: 0 0 8px rgba(66, 133, 244, 0.25);
 }
 
 /* DARK MODE Main Content */
@@ -446,13 +446,13 @@ img {
   height: auto;
   border-radius: 12px;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(212, 165, 116, 0.15);
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.15);
   border: 1px solid rgba(212, 165, 116, 0.2);
 }
 
 .gallery-image:hover {
   transform: translateY(-5px) scale(1.03);
-  box-shadow: 0 10px 20px rgba(212, 165, 116, 0.25);
+  box-shadow: 0 10px 20px rgba(66, 133, 244, 0.25);
 }
 
 .App.dark .gallery-image {
@@ -482,11 +482,11 @@ img {
 
 /* Section Colors */
 .about-me {
-  background-image: linear-gradient(135deg, #fffbf7 0%, #f5ede5 100%);
+  background-image: linear-gradient(135deg, #f8fbff 0%, #e8f4fd 100%);
 }
 
 .skills {
-  background-image: linear-gradient(135deg, #f8f1e8 0%, #f0e5d8 100%);
+  background-image: linear-gradient(135deg, #e8f4fd 0%, #f0e5d8 100%);
 }
 
 .skills ul {
@@ -674,8 +674,8 @@ img {
   right: -15px;
   font-size: 32px;
   color: #333;
-  background: rgba(212, 165, 116, 0.15);
-  border: 2px solid #d4a574;
+  background: rgba(66, 133, 244, 0.15);
+  border: 2px solid #4285f4;
   border-radius: 50%;
   width: 45px;
   height: 45px;
@@ -688,7 +688,7 @@ img {
 }
 
 .image-modal-close:hover {
-  background: rgba(212, 165, 116, 0.3);
+  background: rgba(66, 133, 244, 0.3);
   transform: scale(1.1);
 }
 
@@ -725,7 +725,7 @@ img {
   position: relative;
   margin: 0 auto;
   padding-left: 30px;
-  border-left: 3px solid #d4a574;
+  border-left: 3px solid #4285f4;
   max-width: 600px;
 }
 
@@ -754,11 +754,11 @@ img {
   position: absolute;
   left: -11px;
   top: 5px;
-  background: #d4a574;
+  background: #4285f4;
   border-radius: 50%;
   width: 20px;
   height: 20px;
-  box-shadow: 0 0 0 4px rgba(212, 165, 116, 0.15);
+  box-shadow: 0 0 0 4px rgba(66, 133, 244, 0.15);
   transition: all 0.3s ease;
 }
 .timeline-item:hover .timeline-marker {
@@ -784,7 +784,7 @@ img {
 .timeline-content h4 {
   margin: 5px 0;
   font-size: 1rem;
-  color: #d4a574;
+  color: #4285f4;
   font-weight: 500;
 }
 
@@ -825,7 +825,7 @@ img {
 }
 
 .certificates-gallery .gallery-item:hover {
-  background: rgba(212, 165, 116, 0.15);
+  background: rgba(66, 133, 244, 0.15);
   transform: translateY(-5px);
   box-shadow: 0 8px 16px rgba(212, 165, 116, 0.2);
 }
@@ -882,7 +882,7 @@ img {
   border-radius: 12px;
   max-width: 700px;
   text-align: left;
-  box-shadow: 0 4px 12px rgba(212, 165, 116, 0.15);
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.15);
   border: 1px solid rgba(212, 165, 116, 0.2);
   transition: all 0.3s ease;
 }
@@ -916,7 +916,7 @@ img {
 }
 
 .experience-item .company {
-  color: #d4a574;
+  color: #4285f4;
   font-weight: 600;
 }
 
@@ -968,7 +968,7 @@ img {
 
 .skills-category h4 {
   font-size: 1.2rem;
-  color: #d4a574;
+  color: #4285f4;
   margin: 20px 0 15px 0;
   font-weight: 600;
   text-transform: uppercase;
@@ -1012,7 +1012,7 @@ img {
   background: rgba(212, 165, 116, 0.08);
   padding: 16px 20px;
   margin: 12px 0;
-  border-left: 4px solid #d4a574;
+  border-left: 4px solid #4285f4;
   border-radius: 6px;
   text-align: left;
   font-size: 1rem;
@@ -1027,7 +1027,7 @@ img {
 .App-main section > ul li:hover {
   background: rgba(212, 165, 116, 0.12);
   transform: translateX(5px);
-  box-shadow: 0 6px 15px rgba(212, 165, 116, 0.15);
+  box-shadow: 0 6px 15px rgba(66, 133, 244, 0.15);
 }
 
 .App.dark .App-main section > ul li {
@@ -1047,7 +1047,7 @@ img {
   background: rgba(212, 165, 116, 0.08);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(212, 165, 116, 0.15);
+  box-shadow: 0 4px 15px rgba(66, 133, 244, 0.15);
   transition: all 0.3s ease;
   max-width: 300px;
   border: 1px solid rgba(212, 165, 116, 0.2);
@@ -1055,8 +1055,8 @@ img {
 
 .project-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 28px rgba(212, 165, 116, 0.25);
-  border-color: rgba(212, 165, 116, 0.4);
+  box-shadow: 0 12px 28px rgba(66, 133, 244, 0.25);
+  border-color: rgba(66, 133, 244, 0.4);
 }
 
 .App.dark .project-card {
@@ -1139,7 +1139,7 @@ img {
 
 .project-actions a {
   display: inline-block;
-  background: linear-gradient(135deg, #d4a574, #c4956a);
+  background: linear-gradient(135deg, #4285f4, #2196f3);
   color: #fff;
   padding: 10px 18px;
   border-radius: 6px;
@@ -1151,7 +1151,7 @@ img {
 }
 
 .project-actions a:hover {
-  box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3);
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
   transform: translateY(-2px);
 }
 

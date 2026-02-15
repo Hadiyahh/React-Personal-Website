@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import './App.css';
-import logo from './image.webp';
+import logoLight from './images/purp-profile.png';
+import logoDark from './images/purp-profile-dark.png';
 
 // Logos
 import ccLogo from './logos/cc-logo.png';
@@ -24,7 +25,6 @@ import Thumbnail1 from './images/shop.png';
 import Thumbnail2 from './images/art.png';
 import conference1 from './images/conference_pic.png';
 import robotics from './images/robotics.png';
-import hospital from './images/hospital.png';
 import certificate1 from './images/certificate1.png';
 import certificate2 from './images/sql.png';
 import counter from './images/counter.png';
@@ -33,12 +33,16 @@ import exoplanets from './images/exoplanets.png';
 import nasahacks from './images/nasahacks.png'
 import stocrates from './images/stocrates.png'
 import bb84 from './images/bb84.png';
+import bookstore from './images/bookstore.png';
+import dramsys from './images/dramsys.png';
+import hospital from './images/hospital.png';
 import jlr from './images/jlrr.jpg';
 import qiskit from './images/qiskit-win.jpg';
 // import clubsday from './images/clubsday.png';
 // import jarvis from './images/aiclub-minijarvis.jpg';
 import sterling from './images/sterling.png';
 import winhacks from './images/winhacks.png';
+import ym from './images/ym.png';
 
 function App() {
   // Dark Mode Toggle
@@ -55,6 +59,9 @@ function App() {
     setDarkMode(prev => !prev);
   };
 
+  // Project Category Filter
+  const [selectedCategory, setSelectedCategory] = useState('Featured');
+
   // Project Data
   const projects = [
     {
@@ -68,45 +75,104 @@ function App() {
       ],
       image: stocrates,
       link: 'https://devpost.com/software/stocrates',
+      category: ['Featured', 'Full-Stack', 'AI/ML'],
     },
     {
       title: 'Quantum Key Distribution (BB84 Simulator)',
-      description: 'Python, Qiskit | 2025',
+      description: 'Python, Qiskit',
       details: [
         'Implemented BB84 protocol with depolarizing noise models and QBER computation.',
         '1st Place — IBM Quantum Qiskit Fall Fest'
       ],
       image: bb84,
       link: 'https://github.com/Hadiyahh/quantum-key-distribution-bb84',
+      category: ['Featured', 'AI/ML'],
+    },
+    {
+      title: 'Non-Profit Database Management System',
+      description: 'React, Django, PostgreSQL, Python',
+      details: [
+        'Built centralized financial management system for YM Sisters Canada serving 18+ cities, streamlining budget requests and expense tracking.',
+        'Designed normalized PostgreSQL database with 15 tables, stored procedures, triggers, and role-based access control for treasurers and national board members.',
+        'Developed React frontend with Django backend supporting CRUD operations: budget request submission, approval workflows, monthly financial reports, and audit logs.',
+        'Implemented secure authentication, dashboard analytics, and automated petty cash reconciliation to reduce process errors and approval times.',
+        'Project documentation available in public/Non-Profit Database Management System.pdf'
+      ],
+      image: ym,
+      link: './Non-Profit Database Management System.pdf',
+      category: ['Featured', 'Full-Stack'],
+    },
+    {
+      title: 'DRAM Configuration Generation & Validation Pipeline',
+      description: 'Python, DRAMSys',
+      details: [
+        'Developed automated pipeline for generating and validating DRAM configurations across 7 memory families (DDR3/4, HBM2, LPDDR4, MRAM, WIDEIO).',
+        'Implemented validation engine with row/bank/column bit rules, power-of-two constraints, and family compatibility checks.',
+        'Built simulation framework with DRAMSys integration for performance analysis, extracting metrics including power consumption, bandwidth, and energy efficiency.',
+        'Created TDB analysis tools to compute energy-per-GB metrics for EV thermal optimization and Pareto tradeoff analysis.',
+        'Project documentation available in public/DRAMSys and ResNet DRAM Optimization JLR Challenge #2.pdf'
+      ],
+      image: dramsys,
+      link: './DRAMSys and ResNet DRAM Optimization JLR Challenge #2.pdf',
+      category: ['Featured', 'Systems'],
+    },
+    {
+      title: 'BookStore System – Agile Full-Stack Development',
+      description: 'React, .NET, Azure DevOps, Scrum/XP',
+      details: [
+        'Led full-stack development using Scrum methodology with Azure Boards for sprint planning and backlog management.',
+        'Built comprehensive e-commerce features: user authentication, cart/checkout with coupon system, wishlist, genre-based recommendations, and pre-order functionality.',
+        'Developed admin dashboard with full CRUD operations for books, categories, suppliers, coupons, users, and order management with FK-safe deletion logic.',
+        'Migrated entire frontend to React SPA with modern UI components, dark/light themes, and HTTPS-secured backend API integration with comprehensive MSTest coverage.'
+      ],
+      image: bookstore,
+      link: 'https://github.com/Hadiyahh/COMP-4220-Group-Project',
+      category: ['Full-Stack'],
+    },
+    {
+      title: 'Hospital Management System',
+      description: 'C++, SQLite, SQLiteCpp',
+      details: [
+        'Developed modular hospital management system with integrated SQLite database for patient, doctor, nurse, and pharmacy operations.',
+        'Implemented pharmacy and nurse modules with inventory tracking, prescription management, and patient care workflows.',
+        'Built cross-platform compilation support for Codespaces and local development (WSL/Debian).',
+        'Collaborative team project with role-based module development and database integration.'
+      ],
+      image: hospital,
+      link: 'https://github.com/Hadiyahh/3400-hospital',
+      category: ['Systems'],
     },
     {
       title: 'Exoplanet Transit Classifier (NASA Space Apps)',
-      description: 'FastAPI, React, Random Forest | 2024',
+      description: 'FastAPI, React, Random Forest',
       details: [
         'Built an ML pipeline to classify Kepler/TESS light curves; developed backend API and dashboard visualizations.',
         '3rd Place Local, Global Nominee'
       ],
       image: exoplanets,
       link: 'https://nasa-exo-planets.vercel.app/',
+      category: ['Featured', 'Full-Stack', 'AI/ML'],
     },
     {
-      title: 'MERN Stack Application',
-      image: Thumbnail,
-      link: 'https://github.com/Hadiyahh/MERN-Stack-Store',
-    },
-    {
-      title: 'Shopping-Website',
-      image: Thumbnail1,
-      link: 'https://shoppinggwebsite.netlify.app/',
-    },
-    {
-      title: 'Art Gallery',
-      image: Thumbnail2,
-      link: 'https://artgalleryyy.netlify.app/',
+      title: 'Bank Management System',
+      description: 'C, Data Structures, Systems Programming',
+      details: [
+        'Developed command-line banking system using custom structs and singly linked lists for account management.',
+        'Implemented secure transaction processing with password verification, balance checking, and XOR-based encryption.',
+        'Built blockchain-inspired transaction grouping system organizing operations in blocks of 5 transactions.',
+        'Features include customer creation with random ID generation, deposit/transfer operations, and password-protected account deletion.'
+      ],
+      image: bank,
+      link: 'https://github.com/Hadiyahh/c-bank-system',
+      category: ['Systems'],
     }
   ];
 
-
+  // Filter projects by category
+  const filteredProjects = useMemo(() => {
+    if (selectedCategory === 'All') return projects;
+    return projects.filter(proj => proj.category.includes(selectedCategory));
+  }, [selectedCategory, projects]);
 
   // Image Modal
   const [modalImage, setModalImage] = useState(null);
@@ -120,7 +186,7 @@ function App() {
           {darkMode ? '☀️ Light Mode' : '🌙 Dark Mode'}
         </button>
 
-        <img src={logo} className="App-logo" alt="logo" />
+        <img src={darkMode ? logoDark : logoLight} className="App-logo" alt="logo" />
         <p>Hadiyah Arif</p>
         
         <div className="App-links">
@@ -247,8 +313,38 @@ function App() {
         {/* Projects */}
         <section id="projects" className="projects fade-in">
           <h2>Featured Projects</h2>
+          
+          {/* Category Filter Tabs */}
+          <div className="project-tabs" style={{
+            display: 'flex',
+            gap: '10px',
+            marginBottom: '30px',
+            flexWrap: 'wrap',
+            justifyContent: 'center'
+          }}>
+            {['All', 'Featured', 'Full-Stack', 'AI/ML', 'Systems'].map(category => (
+              <button
+                key={category}
+                onClick={() => setSelectedCategory(category)}
+                style={{
+                  padding: '10px 20px',
+                  border: selectedCategory === category ? '2px solid #61dafb' : '2px solid transparent',
+                  background: selectedCategory === category ? 'rgba(97, 218, 251, 0.1)' : 'transparent',
+                  color: selectedCategory === category ? '#61dafb' : 'inherit',
+                  borderRadius: '20px',
+                  cursor: 'pointer',
+                  fontSize: '14px',
+                  fontWeight: selectedCategory === category ? 'bold' : 'normal',
+                  transition: 'all 0.3s ease'
+                }}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
           <div className="gallery">
-          {projects.map((proj, index) => (
+          {filteredProjects.map((proj, index) => (
             <div key={index} className="project-card">
               <img
                 src={proj.image}
@@ -269,7 +365,13 @@ function App() {
                 )}
               </div>
               <div className="project-actions">
-                <a href={proj.link} target="_blank" rel="noopener noreferrer">View Project →</a>
+                <a 
+                  href={proj.link} 
+                  target={proj.link.startsWith('http') ? '_blank' : '_self'} 
+                  rel={proj.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  View Project →
+                </a>
               </div>
             </div>
           ))}
