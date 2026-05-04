@@ -211,7 +211,7 @@ function App() {
           <h2>Experience</h2>
           <div className="experience-item">
             <h3>AI Intern <span className="company">@ Glendor</span></h3>
-            <p className="date">Jan 2026 – Present | Remote</p>
+            <p className="date">Jan 2026 – April 2026 | Remote</p>
             <ul>
               <li>Benchmarked 6+ open-source LLMs (LLaMA, Claude, Mistral) across text and vision tasks, evaluating latency, memory footprint, and deployment feasibility.</li>
               <li>Contributed technical evaluations that informed internal AI model selection for privacy-focused mobile healthcare deployment.</li>
@@ -219,14 +219,14 @@ function App() {
           </div>
           <div className="experience-item">
             <h3>Teaching Assistant <span className="company">@ Sterling Cybersecurity</span></h3>
-            <p className="date">Jan 2026 – Present | Windsor, ON</p>
+            <p className="date">Jan 2026 – April 2026 | Windsor, ON</p>
             <ul>
               <li>Facilitated labs and CTFs covering packet analysis, threat analysis, and incident response using Wireshark, Kali Linux, and VM lab environments.</li>
             </ul>
           </div>
           <div className="experience-item">
             <h3>AI Club President <span className="company">@ University of Windsor</span></h3>
-            <p className="date">Sept 2025 – Present | Windsor, ON</p>
+            <p className="date">Sept 2025 – June 2026  | Windsor, ON</p>
             <ul>
               <li>Lead a 10-member executive team organizing AI workshops and hackathons; oversee student-led ML project groups.</li>
             </ul>
