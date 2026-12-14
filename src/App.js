@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import './App.css';
 import logoLight from './images/purp-profile.png';
 import logoDark from './images/purp-profile-dark.png';
@@ -53,6 +53,115 @@ const heroRoles = [
   'SOFTWARE ENGINEER',
   'BACKEND DEVELOPER',
   'APPLIED AI ENGINEER'
+];
+
+const awardItems = [
+  {
+    award: 'Best UN Hack',
+    competition: 'IBM Z × UNSA Sheridan Hackathon',
+    year: '2026',
+    category: 'Hackathon',
+    tone: 'gold',
+    image: aquaguard,
+    alt: 'AquaGuard award-winning project',
+    href: 'https://devpost.com/software/tbd-aqua-health-secure',
+    action: 'View recognition'
+  },
+  {
+    award: 'Silver Faculty of Science LEAD Medallion',
+    competition: 'University of Windsor',
+    year: '',
+    category: 'Faculty of Science',
+    tone: 'silver',
+    image: silverMedal,
+    alt: 'Hadiyah receiving her Faculty of Science LEAD Medallion',
+    href: silverMedal,
+    action: 'View photo'
+  },
+  {
+    award: '1st Place',
+    competition: 'WinHacks',
+    year: '2026',
+    category: 'Financial Literacy',
+    tone: 'gold',
+    image: winhacks,
+    alt: 'Stocrates, the WinHacks winning project',
+    href: 'https://devpost.com/software/stocrates',
+    action: 'View project'
+  },
+  {
+    award: '1st Place',
+    competition: 'IBM Quantum Qiskit Fall Fest',
+    year: '2025',
+    category: 'BB84 Protocol',
+    tone: 'gold',
+    image: qiskit,
+    alt: 'Hadiyah and teammates with the BB84 Protocol award at Qiskit Fall Fest',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7397272611094814720/?originTrackingId=JXzQPWe%2B2WQA%2BfXoMZqDMQ%3D%3D',
+    action: 'View recognition'
+  },
+  {
+    award: '3rd Place · Global Nominee',
+    competition: 'NASA Space Apps Windsor',
+    year: '',
+    category: 'Exoplanet Transit Classifier',
+    tone: 'bronze',
+    image: nasahacks,
+    alt: 'Hadiyah and teammates receiving their NASA Space Apps award',
+    href: 'https://www.linkedin.com/posts/hadiyaharif10_machinelearning-astronomy-kepler-activity-7380756351292989440-lq85?utm_source=share&utm_medium=member_desktop&rcm=ACoAAB_ewVgB2Zmq3iPSuoKBN5HTuj5_iiJRXvU',
+    action: 'View recognition'
+  }
+];
+
+const certificateItems = [
+  {
+    title: 'Learn Object-Oriented Programming in C++',
+    organization: 'Educative',
+    date: 'April 15, 2025',
+    skills: ['C++', 'Object-Oriented Programming'],
+    image: certificate1,
+    alt: 'Educative completion certificate for Learn Object-Oriented Programming in C++',
+    pdf: 'certificate.pdf'
+  },
+  {
+    title: 'Intro to SQL',
+    organization: 'Scrimba',
+    date: 'June 9, 2025',
+    skills: ['SQL', 'Database Fundamentals'],
+    image: certificate2,
+    alt: 'Scrimba Intro to SQL completion certificate',
+    pdf: 'SQL.pdf'
+  },
+  {
+    title: 'Cybersecurity Workshop: Ethical Hacker, Network Defense & Digital Forensics',
+    organization: 'Sterling Information Technologies Inc. · University of Windsor School of Computer Science · EC-Council',
+    date: 'November 20, 2025',
+    skills: ['Cybersecurity', 'Ethical Hacking', 'Network Defense', 'Digital Forensics'],
+    image: sterling,
+    alt: 'Sterling cybersecurity workshop certificate',
+    pdf: 'sterling.pdf'
+  }
+];
+
+const communityItems = [
+  {
+    title: 'Canadian Celebration of Women in Computing (CAN-CWIC)',
+    category: 'Conference',
+    description: 'University of Windsor computer science students attended the 2024 conference in Toronto.',
+    image: conference1,
+    alt: 'University of Windsor students at the 2024 Canadian Celebration of Women in Computing',
+    href: 'https://www.uwindsor.ca/dailynews/2024-12-19/celebration-women-computing',
+    action: 'Read event recap'
+  },
+  {
+    title: 'JLR Three-Month Hackathon',
+    category: 'Hackathon',
+    description: 'Three-month hackathon participation.',
+    image: jlr,
+    alt: 'JLR Three-Month Hackathon team photograph',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7403530778133061632/?originTrackingId=TEDSYwUO4gSMTcx4g%2FH5KQ%3D%3D',
+    action: 'View event post'
+  }
 ];
 
 const skillGroups = [
@@ -205,6 +314,27 @@ function App() {
     motionPreference.addEventListener('change', updatePreference);
     return () => motionPreference.removeEventListener('change', updatePreference);
   }, []);
+
+  useEffect(() => {
+    const revealItems = document.querySelectorAll('.scroll-reveal');
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+    revealItems.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -415,6 +545,56 @@ function App() {
     };
   }, [selectedProject]);
 
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
+  const certificateTriggerRef = useRef(null);
+  const certificateModalRef = useRef(null);
+  const openCertificatePreview = (certificate, event) => {
+    certificateTriggerRef.current = event.currentTarget;
+    setSelectedCertificate(certificate);
+  };
+  const closeCertificatePreview = () => setSelectedCertificate(null);
+
+  useEffect(() => {
+    if (!selectedCertificate) {
+      certificateTriggerRef.current?.focus();
+      certificateTriggerRef.current = null;
+      return undefined;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setSelectedCertificate(null);
+        return;
+      }
+
+      if (event.key !== 'Tab' || !certificateModalRef.current) return;
+
+      const focusableElements = certificateModalRef.current.querySelectorAll(
+        'button:not([disabled]), a[href]'
+      );
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleKeyDown);
+    certificateModalRef.current?.querySelector('.certificate-modal-close')?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedCertificate]);
+
   return (
     <div className={darkMode ? 'App dark' : 'App'}>
       <header className="App-header">
@@ -559,11 +739,14 @@ function App() {
           <h2>Experience</h2>
           <div className="experience-timeline">
             <article className="experience-entry">
-              <div className="experience-item">
+              <div className="experience-item scroll-reveal">
+                <div className="experience-tags" aria-label="Technologies used">
+                  {['LLaMA', 'Claude', 'Mistral'].map((technology) => <span key={technology}>{technology}</span>)}
+                </div>
                 <h3>AI Intern <span className="company">@ Glendor</span></h3>
                 <p className="experience-location">Remote</p>
                 <ul>
-                  <li>Benchmarked 6+ open-source LLMs (LLaMA, Claude, Mistral) across text and vision tasks, evaluating latency, memory footprint, and deployment feasibility.</li>
+                  <li>Benchmarked <strong className="experience-metric">6+ open-source LLMs</strong> (LLaMA, Claude, Mistral) across text and vision tasks, evaluating latency, memory footprint, and deployment feasibility.</li>
                   <li>Contributed technical evaluations that informed internal AI model selection for privacy-focused mobile healthcare deployment.</li>
                 </ul>
               </div>
@@ -571,7 +754,10 @@ function App() {
               <p className="experience-date">Jan 2026 – April 2026</p>
             </article>
             <article className="experience-entry">
-              <div className="experience-item">
+              <div className="experience-item scroll-reveal">
+                <div className="experience-tags" aria-label="Technologies used">
+                  {['Wireshark', 'Kali Linux'].map((technology) => <span key={technology}>{technology}</span>)}
+                </div>
                 <h3>Teaching Assistant <span className="company">@ Sterling Cybersecurity</span></h3>
                 <p className="experience-location">Windsor, ON</p>
                 <ul>
@@ -582,18 +768,24 @@ function App() {
               <p className="experience-date">Jan 2026 – April 2026</p>
             </article>
             <article className="experience-entry">
-              <div className="experience-item">
+              <div className="experience-item scroll-reveal">
+                <div className="experience-tags" aria-label="Areas of focus">
+                  {['AI', 'Machine Learning'].map((technology) => <span key={technology}>{technology}</span>)}
+                </div>
                 <h3>AI Club President <span className="company">@ University of Windsor</span></h3>
                 <p className="experience-location">Windsor, ON</p>
                 <ul>
-                  <li>Led a 10-member executive team organizing AI workshops and hackathons and overseeing student-led ML project groups.</li>
+                  <li>Led a <strong className="experience-metric">10-member executive team</strong> organizing AI workshops and hackathons and overseeing student-led ML project groups.</li>
                 </ul>
               </div>
               <ExperienceMarker type="community" />
               <p className="experience-date">Sept 2025 – June 2026</p>
             </article>
             <article className="experience-entry">
-              <div className="experience-item">
+              <div className="experience-item scroll-reveal">
+                <div className="experience-tags" aria-label="Technologies used">
+                  {['Django', 'React', 'PostgreSQL'].map((technology) => <span key={technology}>{technology}</span>)}
+                </div>
                 <h3>Software Developer <span className="company">@ Young Muslim Sisters Canada (Non-Profit)</span></h3>
                 <p className="experience-location">Remote</p>
                 <ul>
@@ -604,7 +796,10 @@ function App() {
               <p className="experience-date">Jun 2025 – Dec 2025</p>
             </article>
             <article className="experience-entry">
-              <div className="experience-item">
+              <div className="experience-item scroll-reveal">
+                <div className="experience-tags" aria-label="Technologies used">
+                  <span>CrowdStrike</span>
+                </div>
                 <h3>Junior Support Analyst <span className="company">@ TransForm Shared Services</span></h3>
                 <p className="experience-location">Windsor, ON</p>
                 <ul>
@@ -645,41 +840,48 @@ function App() {
         <section id="awards" className="certificates fade-in">
           <h2>Honours &amp; Awards</h2>
           <div className="gallery award-gallery">
-            <a href="https://devpost.com/software/tbd-aqua-health-secure" target="_blank" rel="noopener noreferrer">
-              <img src={aquaguard} alt="AquaGuard award-winning project" className="gallery-image" />
-              <p className="image-caption">IBM Z × UNSA Sheridan Hackathon 2026 — Best UN Hack</p>
-            </a>
-            <a href={silverMedal} target="_blank" rel="noopener noreferrer">
-              <img src={silverMedal} alt="Hadiyah receiving her Faculty of Science LEAD Medallion" className="gallery-image" />
-              <p className="image-caption">Silver Faculty of Science LEAD Medallion — University of Windsor</p>
-            </a>
-            <a href="https://devpost.com/software/stocrates" target="_blank" rel="noopener noreferrer">
-              <img src={winhacks} alt="Stocrates, the WinHacks winning project" className="gallery-image" />
-              <p className="image-caption">WinHacks 2026 — 1st Place, Financial Literacy</p>
-            </a>
-            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7397272611094814720/?originTrackingId=JXzQPWe%2B2WQA%2BfXoMZqDMQ%3D%3D" target="_blank" rel="noopener noreferrer">
-              <img src={qiskit} alt="IBM Quantum Qiskit Fall Fest award" className="gallery-image" />
-              <p className="image-caption">IBM Quantum Qiskit Fall Fest — 1st Place</p>
-            </a>
-            <a href="https://www.linkedin.com/posts/hadiyaharif10_machinelearning-astronomy-kepler-activity-7380756351292989440-lq85?utm_source=share&utm_medium=member_desktop&rcm=ACoAAB_ewVgB2Zmq3iPSuoKBN5HTuj5_iiJRXvU" target="_blank" rel="noopener noreferrer">
-              <img src={nasahacks} alt="NASA Space Apps Challenge award" className="gallery-image" />
-              <p className="image-caption">NASA Space Apps Windsor — 3rd Place, Global Nominee</p>
-            </a>
+            {awardItems.map((award) => (
+              <article className={`award-card award-card--${award.tone} scroll-reveal`} key={award.competition}>
+                <div className="award-image-frame">
+                  <img src={award.image} alt={award.alt} />
+                </div>
+                <div className="award-card-content">
+                  <p className="award-result">{award.award}</p>
+                  <h3>{award.competition}</h3>
+                  <div className="award-meta">
+                    {award.year && <span>{award.year}</span>}
+                    <span>{award.category}</span>
+                  </div>
+                  <a className="award-action" href={award.href} target="_blank" rel="noopener noreferrer">
+                    {award.action}<span aria-hidden="true"> →</span>
+                  </a>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
-        {/* Events and Challenges */}
+        {/* Community and Engagement */}
         <section id="hackathons" className="hackathons-conferences fade-in">
-          <h2>Events &amp; Hackathons</h2>
+          <h2>Community &amp; Engagement</h2>
           <div className="gallery event-gallery">
-            <a href="https://www.uwindsor.ca/dailynews/2024-12-19/celebration-women-computing" target="_blank" rel="noopener noreferrer">
-              <img src={conference1} alt="Conference participation" className="gallery-image" />
-              <p className="image-caption">Women Only Computer Science Conference</p>
-            </a>
-            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7403530778133061632/?originTrackingId=TEDSYwUO4gSMTcx4g%2FH5KQ%3D%3D" target="_blank" rel="noopener noreferrer">
-              <img src={jlr} alt="JLR" className="gallery-image" />
-              <p className="image-caption">JLR Three Month Hackathon</p>
-            </a>
+            {communityItems.map((item) => (
+              <a
+                className="community-card scroll-reveal"
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                key={item.title}
+              >
+                <img src={item.image} alt={item.alt} />
+                <span className="community-card-content">
+                  <span className="community-category">{item.category}</span>
+                  <span className="community-title">{item.title}</span>
+                  <span className="community-description">{item.description}</span>
+                  <span className="community-action">{item.action}<span aria-hidden="true"> →</span></span>
+                </span>
+              </a>
+            ))}
           </div>
         </section>
           
@@ -705,18 +907,57 @@ function App() {
           {/* Certificates */}
           <section id="certificates" className="certificates fade-in">
             <h2>Certificates</h2>
-            <div className="gallery">
-              <a href="certificate.pdf" download="certificate.pdf" target="_blank" rel="noopener noreferrer">
-                <img src={certificate1} alt="C++ certificate" className="gallery-image" />
-                <p className="image-caption">OOP in C++ Programming Certificate</p>
+            <div className="credential-gallery">
+              {certificateItems.map((certificate) => (
+                <article className="credential-card scroll-reveal" key={certificate.pdf}>
+                  <button
+                    className="credential-preview"
+                    type="button"
+                    onClick={(event) => openCertificatePreview(certificate, event)}
+                    aria-label={`Preview ${certificate.title} certificate`}
+                  >
+                    <img src={certificate.image} alt="" />
+                    <span>Preview certificate</span>
+                  </button>
+                  <div className="credential-content">
+                    <h3>{certificate.title}</h3>
+                    <p className="credential-organization">{certificate.organization}</p>
+                    <p className="credential-date">Issued {certificate.date}</p>
+                    <div className="credential-skills" aria-label="Skills">
+                      {certificate.skills.map((skill) => <span key={skill}>{skill}</span>)}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section id="contact" className="contact-section fade-in">
+            <h2>Contact</h2>
+            <p>Find me online or take a look at my résumé.</p>
+            <div className="contact-links">
+              <a href="https://www.linkedin.com/in/hadiyaharif10/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4.5 9v10M4.5 5v.1M9.5 19v-5.3c0-2 1.2-3.3 3.1-3.3s3.1 1.2 3.1 3.3V19M9.5 13.5c0-1.9 1.3-3.2 3.1-3.2" />
+                  <path d="M3 3h18v18H3z" />
+                </svg>
+                <span>LinkedIn</span>
               </a>
-              <a href="SQL.pdf" download="SQL.pdf" target="_blank" rel="noopener noreferrer">
-                <img src={certificate2} alt="Intro to SQL certificate" className="gallery-image" />
-                <p className="image-caption">Introduction to SQL Certificate</p>
+              <a href="https://github.com/Hadiyahh" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8.2 19.5c-4.3 1.3-4.3-2.1-6-2.6m12 5v-3.3a2.9 2.9 0 0 0-.8-2.2c2.7-.3 5.6-1.3 5.6-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.8 11.8 0 0 0-6.2 0C5.6 3.3 4.6 3.6 4.6 3.6a4.5 4.5 0 0 0-.1 3.3 4.8 4.8 0 0 0-1.3 3.3c0 4.9 2.9 5.9 5.6 6.2a2.9 2.9 0 0 0-.8 2.2v3.3" />
+                </svg>
+                <span>GitHub</span>
               </a>
-              <a href="sterling.pdf" download="sterling.pdf" target="_blank" rel="noopener noreferrer">
-                <img src={sterling} alt="Completion Sterling Certificate" className="gallery-image" />
-                <p className="image-caption">Sterling's Cybersecurity Workshop Certificate</p>
+              <a
+                href={`${process.env.PUBLIC_URL}/Hadiyah_Arif_Resume.pdf`}
+                download="Hadiyah_Arif_Resume.pdf"
+                aria-label="Download résumé"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6M9 16h6" />
+                </svg>
+                <span>Résumé</span>
               </a>
             </div>
           </section>
@@ -812,6 +1053,49 @@ function App() {
               ))}
             </div>
           </section>*/}
+
+          {selectedCertificate && (
+            <div
+              className="certificate-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="certificate-modal-title"
+              onClick={closeCertificatePreview}
+            >
+              <div
+                className="certificate-modal-panel"
+                ref={certificateModalRef}
+                onClick={(event) => event.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  className="certificate-modal-close"
+                  onClick={closeCertificatePreview}
+                  aria-label="Close certificate preview"
+                >
+                  ×
+                </button>
+                <div className="certificate-modal-heading">
+                  <div>
+                    <h3 id="certificate-modal-title">{selectedCertificate.title}</h3>
+                    <p>{selectedCertificate.organization} · {selectedCertificate.date}</p>
+                  </div>
+                  <a
+                    className="certificate-modal-download"
+                    href={`${process.env.PUBLIC_URL}/${selectedCertificate.pdf}`}
+                    download={selectedCertificate.pdf}
+                  >
+                    Download PDF
+                  </a>
+                </div>
+                <img
+                  className="certificate-modal-image"
+                  src={selectedCertificate.image}
+                  alt={selectedCertificate.alt}
+                />
+              </div>
+            </div>
+          )}
 
           {selectedProject && (
             <div
@@ -911,9 +1195,10 @@ function App() {
               </div>
             </div>
           )}
-        <p>Designed & built by Hadiyah © {new Date().getFullYear()}</p>
-
       </main>
+      <footer className="portfolio-footer">
+        <p>Designed &amp; built by Hadiyah © {new Date().getFullYear()}</p>
+      </footer>
     </div>
   );
 }
