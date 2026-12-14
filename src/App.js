@@ -25,6 +25,14 @@ import Thumbnail1 from './images/shop.png';
 import Thumbnail2 from './images/art.png';
 import conference1 from './images/conference_pic.png';
 import robotics from './images/robotics.png';
+import clubHackPhoto from './images/clubhack.jpg';
+import aiClubBoothPhoto from './images/aiclub_booth.jpg';
+import digitalForensicsPhoto from './images/lab.jpg';
+import miniJarvisPhoto from './images/mini_jarvis.jpg';
+import targetCaseStudyPhoto from './images/target_case_study.jpg';
+import ecoSensePhoto from './images/ecosense.png';
+import demoDayPhoto from './images/demoday.jpg';
+import qiskitMentorPhoto from './images/qiskit.jpg';
 import certificate1 from './images/certificate1.png';
 import certificate2 from './images/sql.png';
 import counter from './images/counter.png';
@@ -145,22 +153,117 @@ const certificateItems = [
 
 const communityItems = [
   {
-    title: 'Canadian Celebration of Women in Computing (CAN-CWIC)',
-    category: 'Conference',
-    description: 'University of Windsor computer science students attended the 2024 conference in Toronto.',
+    title: 'UWindsor ClubHacks 2026',
+    role: 'Event Co-Organizer · AI Track Representative',
+    organization: 'University of Windsor',
+    description: 'Helped organize the university’s inaugural ClubHacks, bringing together five technology communities. Supported the AI track, event planning, sponsor coordination, judging, and logistics.',
+    image: clubHackPhoto,
+    alt: 'Students at the University of Windsor ClubHacks event',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7489047253605601280/',
+    action: 'View event post'
+  },
+  {
+    title: 'Digital Forensics: Disk Image Analysis',
+    role: 'Technical Presenter',
+    organization: 'Sterling Cybersecurity',
+    description: 'Presented a hands-on digital forensics lab covering disk imaging, filesystem analysis, digital artifacts, and evidence-based investigations using Autopsy.',
+    image: digitalForensicsPhoto,
+    alt: 'Digital forensics disk and filesystem presentation',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7457479590572183552/',
+    action: 'View event post'
+  },
+  {
+    title: 'Target Cyber Breach Case Study',
+    role: 'Workshop Lead',
+    organization: 'Sterling Cybersecurity',
+    description: 'Led a cybersecurity workshop examining the 2013 Target breach, connecting real-world security failures to third-party risk, privilege escalation, network segmentation, and incident response.',
+    image: targetCaseStudyPhoto,
+    alt: 'Hadiyah presenting the Target cyber breach case study'
+  },
+  {
+    title: 'Mini Jarvis: Introduction to AI',
+    role: 'Workshop Co-Host',
+    organization: 'UWindsor Artificial Intelligence Club',
+    description: 'Co-hosted an introductory AI session covering machine learning, deep learning, neural networks, transformers, and generative AI applications.',
+    image: miniJarvisPhoto,
+    alt: 'Hadiyah presenting during the Mini Jarvis introduction to AI workshop',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7419901263036964864/',
+    action: 'View event post'
+  },
+  {
+    title: 'EcoSense · AquaHacking Challenge',
+    role: 'Team Collaborator',
+    organization: 'AquaAction',
+    description: 'Collaborated on an environmental technology initiative exploring how fish movement and environmental data could provide early indications of changes in water quality.',
+    image: ecoSensePhoto,
+    alt: 'EcoSense team members',
+    href: 'https://lnkd.in/p/g333xqJ9',
+    action: 'View LinkedIn post'
+  },
+  {
+    title: 'Quantum Chemistry with Qiskit & VQE',
+    role: 'Mentor & Technical Presenter',
+    organization: 'BasQ Qiskit Fall Fest',
+    date: 'November 2026',
+    description: 'Prepared and delivered a quantum chemistry presentation on molecular ground-state energy estimation using Qiskit and VQE. Mentored hackathon participants and provided technical guidance on quantum-classical computational methods.',
+    image: qiskitMentorPhoto,
+    alt: 'Hadiyah presenting at Qiskit Fall Fest',
+    tags: ['Quantum Computing', 'Qiskit', 'Mentorship', 'VQE', 'Technical Speaking'],
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7538046435175591936/',
+    action: 'View LinkedIn post'
+  },
+  {
+    title: 'Jaguar Land Rover AI Innovation Challenge',
+    role: 'Participant',
+    organization: 'Jaguar Land Rover',
+    description: 'Participated in a three-month engineering challenge exploring DRAM configuration, memory performance, energy efficiency, and automotive computing optimization.',
+    image: jlr,
+    alt: 'Team photograph from the Jaguar Land Rover AI Innovation Challenge',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7403530778133061632/?originTrackingId=TEDSYwUO4gSMTcx4g%2FH5KQ%3D%3D',
+    action: 'View challenge post'
+  },
+  {
+    title: 'Canadian Celebration of Women in Computing',
+    role: 'Conference Attendee',
+    organization: 'CAN-CWiC · Toronto',
+    date: '2024',
+    description: 'Joined University of Windsor computer science students at the national computing conference to connect with leaders in technology.',
     image: conference1,
-    alt: 'University of Windsor students at the 2024 Canadian Celebration of Women in Computing',
+    alt: 'Students attending the 2024 Canadian Celebration of Women in Computing conference',
+    imagePosition: 'center bottom',
     href: 'https://www.uwindsor.ca/dailynews/2024-12-19/celebration-women-computing',
     action: 'Read event recap'
   },
   {
-    title: 'JLR Three-Month Hackathon',
-    category: 'Hackathon',
-    description: 'Three-month hackathon participation.',
-    image: jlr,
-    alt: 'JLR Three-Month Hackathon team photograph',
-    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7403530778133061632/?originTrackingId=TEDSYwUO4gSMTcx4g%2FH5KQ%3D%3D',
-    action: 'View event post'
+    title: 'SentinelLine Capstone Demo Day',
+    role: 'Technical Presenter',
+    organization: 'University of Windsor',
+    description: 'Presented a collaborative malware analysis orchestration system, explaining its architecture, engineering decisions, and testing methodology.',
+    image: demoDayPhoto,
+    alt: 'Hadiyah presenting the SentinelLine malware analysis project at Demo Day',
+    href: 'https://lnkd.in/p/gUK-WDRC',
+    action: 'View LinkedIn post'
+  },
+  {
+    title: 'UWindsor AI Club Showcase',
+    role: 'AI Club Leadership',
+    organization: 'University of Windsor',
+    description: 'Represented the AI Club at a campus showcase and shared the club’s activities with students.',
+    image: aiClubBoothPhoto,
+    alt: 'Students representing the University of Windsor AI Club at a campus showcase',
+    href: 'https://uwindsoraiclub.com/',
+    action: 'Visit AI Club website'
+  },
+  {
+    title: 'FIRST Robotics Canada',
+    role: 'Safety Attendant',
+    organization: 'FIRST Robotics Canada',
+    date: 'March 27, 2025',
+    description: 'Volunteered as a safety attendant at a FIRST Robotics Canada event.',
+    image: robotics,
+    alt: 'FIRST Robotics Canada event safety attendant badge',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7317713648615845888/',
+    action: 'View volunteer post'
   }
 ];
 
@@ -303,6 +406,7 @@ function App() {
   const [typedRole, setTypedRole] = useState('');
   const [isDeletingRole, setIsDeletingRole] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [showAllEngagements, setShowAllEngagements] = useState(false);
 
   useEffect(() => {
     if (typeof window.matchMedia !== 'function') return undefined;
@@ -334,7 +438,7 @@ function App() {
 
     revealItems.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, showAllEngagements]);
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -861,28 +965,51 @@ function App() {
           </div>
         </section>
 
-        {/* Community and Engagement */}
+        {/* Leadership and Community Engagement */}
         <section id="hackathons" className="hackathons-conferences fade-in">
-          <h2>Community &amp; Engagement</h2>
+          <h2>Leadership &amp; Community Engagement</h2>
+          <p className="engagement-intro">
+            Building technical communities, sharing knowledge, and making technology more accessible.
+          </p>
           <div className="gallery event-gallery">
-            {communityItems.map((item) => (
-              <a
-                className="community-card scroll-reveal"
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                key={item.title}
-              >
-                <img src={item.image} alt={item.alt} />
-                <span className="community-card-content">
-                  <span className="community-category">{item.category}</span>
-                  <span className="community-title">{item.title}</span>
-                  <span className="community-description">{item.description}</span>
-                  <span className="community-action">{item.action}<span aria-hidden="true"> →</span></span>
-                </span>
-              </a>
+            {communityItems.slice(0, showAllEngagements ? communityItems.length : 6).map((item) => (
+              <article className="community-card scroll-reveal" key={item.title}>
+                <div className={`community-media${item.image ? '' : ' community-media--empty'}`}>
+                  {item.image
+                    ? <img src={item.image} alt={item.alt} style={{ objectPosition: item.imagePosition || 'center' }} />
+                    : <span>Photo to add</span>}
+                </div>
+                <div className="community-card-content">
+                  <span className="community-role">{item.role}</span>
+                  <h3 className="community-title">{item.title}</h3>
+                  <p className="community-meta">
+                    {item.organization}{item.date ? ` · ${item.date}` : ''}
+                  </p>
+                  <p className="community-description">{item.description}</p>
+                  {item.tags && (
+                    <div className="community-tags" aria-label="Topics">
+                      {item.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                    </div>
+                  )}
+                  {item.href
+                    ? (
+                      <a className="community-action" href={item.href} target="_blank" rel="noopener noreferrer">
+                        {item.action}<span aria-hidden="true"> →</span>
+                      </a>
+                    )
+                    : <span className="community-missing-link">{item.linkPlaceholder || 'Link to add'}</span>}
+                </div>
+              </article>
             ))}
           </div>
+          <button
+            type="button"
+            className="engagement-toggle"
+            aria-expanded={showAllEngagements}
+            onClick={() => setShowAllEngagements((isExpanded) => !isExpanded)}
+          >
+            {showAllEngagements ? 'Show fewer' : `Show ${communityItems.length - 6} more`}
+          </button>
         </section>
           
         {/* Volunteer */}
